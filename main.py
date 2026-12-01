@@ -132,5 +132,5 @@ if __name__=="__main__":
   if g["status"]=="done":break
   c=0
   while g["status"]=="your_move":
-   c+=1;G=25000 if c<61 else 12000
+   c+=1;G=25000 if c<41 else 12000
    g=P("/move",{"game":g["game"],"move":Z(g["position"],g["legal_moves"])})
