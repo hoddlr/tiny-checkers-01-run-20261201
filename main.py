@@ -20,9 +20,6 @@ T={}
 N=[0]
 G=25000
 class A(Exception):pass
-def B(x):
- while x:
-  l=x&-x;yield l.bit_length()-1;x^=l
 def Y(b,w,k,q,f,t,c,r):
  if q:b^=1<<f|1<<t;w&=~c
  else:w^=1<<f|1<<t;b&=~c
@@ -39,18 +36,18 @@ def X(b,w,k,q,f,t,c,n,o):
    h=1;nb,nw,nk=Y(b,w,k,q,t,l,1<<m,0);X(nb,nw,nk,q,f,l,c|1<<m,n,o)
  if not h:o.append((f,t,c,0))
 def C(b,w,k,q):
- o=[];p=w if q else b;v=b|w
- for s in B(b if q else w):
-  n=(k>>s)&1
+ o=[];p=w if q else b;v=b|w;x=b if q else w
+ while x:
+  j=x&-x;s=j.bit_length()-1;x&=x-1;n=(k>>s)&1
   for a in((0,1,2,3)if n else D[q]):
    m=S[s][a];l=J[s][a]
    if m>=0 and l>=0 and(p>>m)&1 and not(v>>l)&1:
     nb,nw,nk=Y(b,w,k,q,s,l,1<<m,0);X(nb,nw,nk,q,s,l,1<<m,n,o)
  return list(dict.fromkeys(o))
 def V(b,w,k,q):
- o=[];p=b if q else w;v=b|w
- for s in B(p):
-  n=(k>>s)&1
+ o=[];p=b if q else w;v=b|w;x=p
+ while x:
+  j=x&-x;s=j.bit_length()-1;x&=x-1;n=(k>>s)&1
   for a in((0,1,2,3)if n else D[q]):
    t=S[s][a]
    if t>=0 and not(v>>t)&1:o.append((s,t,0,(not n)and((R[t]==7)if q else(R[t]==0))))
@@ -59,16 +56,16 @@ def W(b,w,k,q):
  c=C(b,w,k,q)
  return(c,[])if c else([],V(b,w,k,q))
 def H(b,w,k):
- s=0;m=0;t=0
- for i in B(b|w):
-  t+=1;g=1 if(b>>i)&1 else-1;u=130 if(k>>i)&1 else 100;c=6-abs(2*L[i]-7)
+ s=0;m=0;t=0;x=b|w
+ while x:
+  j=x&-x;i=j.bit_length()-1;x&=x-1;t+=1;g=1 if(b>>i)&1 else-1;u=130 if(k>>i)&1 else 100;c=6-abs(2*L[i]-7)
   v=u+c*2 if(k>>i)&1 else u+((R[i]if g>0 else 7-R[i])*4+c);m+=g*u;s+=g*v
  return s+m*(24-t)//96
 def K(b,w,k,q,d,a,e,n,y):
  N[0]+=1
  if N[0]>G:raise A
  if n>=40:return 0
- z=(b,w,k,q);t=T.get(z);m=None
+ z=b|w<<32|k<<64|q<<96;t=T.get(z);m=None
  if t and t[0]>=d:
   if t[1]==0:return t[2]
   if t[1]==1 and t[2]>a:a=t[2]
@@ -81,7 +78,7 @@ def K(b,w,k,q,d,a,e,n,y):
   s=H(b,w,k);return s if q else-s
  o=c if c else v
  u=y if y<64 else 63
- o.sort(key=lambda x:(x!=m,x!=KL[u],-HI[x[0]*32+x[1]],-bin(x[2]).count("1"),not x[3]))
+ o.sort(key=lambda x:(x!=m,x!=KL[u],-HI[x[0]*32+x[1]],-x[2].bit_count(),not x[3]))
  h=-M;j=None
  for f,t,p,r in o:
   nb,nw,nk=Y(b,w,k,q,f,t,p,r);s=0 if p else n+1;d2=-K(nb,nw,nk,not q,d-1,-e,-a,s,y+1)
@@ -133,5 +130,7 @@ if __name__=="__main__":
  while True:
   g=P("/game",{})
   if g["status"]=="done":break
+  c=0
   while g["status"]=="your_move":
+   c+=1;G=25000 if c<61 else 12000
    g=P("/move",{"game":g["game"],"move":Z(g["position"],g["legal_moves"])})
