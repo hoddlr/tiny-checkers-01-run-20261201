@@ -77,11 +77,13 @@ def K(b,w,k,q,d,a,e,n,y):
  if d<=0 and not c:
   s=H(b,w,k);return s if q else-s
  o=c if c else v
- u=y if y<64 else 63
+ u=y&63
  o.sort(key=lambda x:(x!=m,x!=KL[u],-HI[x[0]*32+x[1]],-x[2].bit_count(),not x[3]))
- h=-M;j=None
+ h=-M;j=None;z2=0
  for f,t,p,r in o:
-  nb,nw,nk=Y(b,w,k,q,f,t,p,r);s=0 if p else n+1;d2=-K(nb,nw,nk,not q,d-1,-e,-a,s,y+1)
+  nb,nw,nk=Y(b,w,k,q,f,t,p,r);s=0 if p else n+1;d2=-K(nb,nw,nk,not q,d-1,(-a-1 if z2 else-e),-a,s,y+1)
+  if z2 and a<d2<e:d2=-K(nb,nw,nk,not q,d-1,-e,-a,s,y+1)
+  z2=1
   if d2>h:h=d2;j=(f,t,p,r)
   if h>a:a=h
   if a>=e:
