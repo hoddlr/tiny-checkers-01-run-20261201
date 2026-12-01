@@ -58,8 +58,8 @@ def W(b,w,k,q):
 def H(b,w,k):
  s=0;m=0;t=0;x=b|w
  while x:
-  j=x&-x;i=j.bit_length()-1;x&=x-1;t+=1;g=1 if(b>>i)&1 else-1;u=130 if(k>>i)&1 else 100;c=6-abs(2*L[i]-7)
-  v=u+c*2 if(k>>i)&1 else u+((R[i]if g>0 else 7-R[i])*4+c);m+=g*u;s+=g*v
+  j=x&-x;i=j.bit_length()-1;x&=x-1;t+=1;g=1 if(b>>i)&1 else-1;u=150 if(k>>i)&1 else 100;c=6-abs(2*L[i]-7)
+  v=u+c*2 if(k>>i)&1 else u+(a:=(R[i]if g>0 else 7-R[i]))*4+c+6*(a==0);m+=g*u;s+=g*v
  return s+m*(24-t)//96
 def K(b,w,k,q,d,a,e,n,y):
  N[0]+=1
