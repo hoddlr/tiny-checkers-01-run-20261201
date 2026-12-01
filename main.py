@@ -13,10 +13,12 @@ def t(i,d,g):
 S=[[t(i,d,g)for d,g in((1,-1),(1,1),(-1,-1),(-1,1))]for i in range(32)]
 J=[[t(i,2*d,2*g)for d,g in((1,-1),(1,1),(-1,-1),(-1,1))]for i in range(32)]
 D={1:(0,1),0:(2,3)}
+KL=[0]*64
+HI=[0]*1024
 M=100000
 T={}
 N=[0]
-G=20000
+G=25000
 class A(Exception):pass
 def B(x):
  while x:
@@ -78,13 +80,16 @@ def K(b,w,k,q,d,a,e,n,y):
  if d<=0 and not c:
   s=H(b,w,k);return s if q else-s
  o=c if c else v
- o.sort(key=lambda x:(x!=m,-bin(x[2]).count("1"),not x[3]))
+ u=y if y<64 else 63
+ o.sort(key=lambda x:(x!=m,x!=KL[u],-HI[x[0]*32+x[1]],-bin(x[2]).count("1"),not x[3]))
  h=-M;j=None
  for f,t,p,r in o:
   nb,nw,nk=Y(b,w,k,q,f,t,p,r);s=0 if p else n+1;d2=-K(nb,nw,nk,not q,d-1,-e,-a,s,y+1)
   if d2>h:h=d2;j=(f,t,p,r)
   if h>a:a=h
-  if a>=e:break
+  if a>=e:
+   if not p:KL[u]=(f,t,p,r);HI[f*32+t]+=d*d
+   break
  T[z]=(d,1 if h>=e else 2 if h<=a else 0,h,j)
  if len(T)>60000:T.clear()
  return h
@@ -114,7 +119,7 @@ def Z(p,l):
  h=[]
  for v in l:
   a=U(v);nb,nw,nk=I(b,w,k,q,a);h.append((v,nb,nw,nk,0 if any(abs(R[t]-R[s])==2 for s,t in zip(a,a[1:]))else n+1))
- m=l[0];N[0]=0;T.clear();d=1
+ m=l[0];N[0]=0;d=1
  try:
   while d<=30:
    o=-M;g=m
@@ -130,5 +135,3 @@ if __name__=="__main__":
   if g["status"]=="done":break
   while g["status"]=="your_move":
    g=P("/move",{"game":g["game"],"move":Z(g["position"],g["legal_moves"])})
-  print(f"game {g['game']}: {g['outcome']} by {g['reason']}",file=sys.stderr)
- print(f"done: {g.get('wins')} won, {g.get('draws')} drawn, {g.get('losses')} lost",file=sys.stderr)
