@@ -7,15 +7,15 @@ def P(p,b):
   with u.urlopen(r) as x:return json.load(x)
  except Exception:sys.exit(1)
 R=[i>>2 for i in range(32)]
-L=[(i&3)*2+((i>>2)&1) for i in range(32)]
+L=[(i&3)*2+(i>>2&1) for i in range(32)]
 def t(i,d,g):
  r,f=R[i],L[i];a,b=r+d,f+g;return a*4+(b-(a&1))//2 if 0<=a<8 and 0<=b<8 else -1
-S=[[t(i,d,g)for d,g in((1,-1),(1,1),(-1,-1),(-1,1))]for i in range(32)]
-J=[[t(i,2*d,2*g)for d,g in((1,-1),(1,1),(-1,-1),(-1,1))]for i in range(32)]
-D={1:(0,1),0:(2,3)}
+S=[[t(i,d,g)for d in(1,-1)for g in(-1,1)]for i in range(32)]
+J=[[t(i,2*d,2*g)for d in(1,-1)for g in(-1,1)]for i in range(32)]
+D=[(2,3),(0,1)]
 KL=[0]*64
 HI=[0]*1024
-M=100000
+M=10**5
 T={}
 N=[0]
 G=25000
@@ -59,13 +59,13 @@ def H(b,w,k):
  s=0;m=0;t=0;x=b|w
  while x:
   j=x&-x;i=j.bit_length()-1;x&=x-1;t+=1;g=1 if(b>>i)&1 else-1;u=150 if(k>>i)&1 else 100;c=6-abs(2*L[i]-7)
-  v=u+c*2 if(k>>i)&1 else u+(a:=(R[i]if g>0 else 7-R[i]))*4+c+6*(a==0);m+=g*u;s+=g*v
- return s+m*(24-t)//96
+  v=u+c*2 if(k>>i)&1 else u+(0,0,2,4,7,11,16,0)[a:=(R[i]if g>0 else 7-R[i])]+c+6*(a==0);m+=g*u;s+=g*v
+ return s+m*(24-t)//64
 def K(b,w,k,q,d,a,e,n,y):
  N[0]+=1
  if N[0]>G:raise A
  if n>=40:return 0
- z=b|w<<32|k<<64|q<<96;t=T.get(z);m=None
+ z=b|w<<32|k<<64|q<<96|n<<97;t=T.get(z);m=None
  if t and t[0]>=d:
   if t[1]==0:return t[2]
   if t[1]==1 and t[2]>a:a=t[2]
